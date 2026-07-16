@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耘翔科技有限公司｜家電，用心送到家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2226;
+    --base:#F5F6F4;
+    --slate:#6B7680;
+    --steel:#DDE2E1;
+    --cyan:#0EA5A0;
+    --deep:#103138;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--base);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,246,244,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--steel);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600; font-size:1.15rem;
+  }
+  .logo .mark{
+    width:34px; height:34px;
+    border-radius:50%;
+    border:1.4px solid var(--deep);
+    position:relative;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:0.7rem;
+    letter-spacing:-0.03em;
+    color:var(--deep);
+  }
+  .navlinks{
+    display:flex; gap:36px;
+    font-size:0.94rem;
+    color:var(--slate);
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navcta{
+    background:var(--deep);
+    color:#fff;
+    padding:10px 20px;
+    border-radius:4px;
+    font-size:0.9rem;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .navcta:hover{background:var(--cyan); color:var(--deep);}
+  .navtoggle{display:none;}
+
+  @media (max-width:820px){
+    .navlinks{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--steel);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    color:var(--cyan);
+    background:rgba(14,165,160,0.08);
+    border:1px solid rgba(14,165,160,0.25);
+    padding:6px 12px;
+    border-radius:100px;
+    margin-bottom:24px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--cyan);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 4.2vw, 3.4rem);
+    font-weight:600;
+    line-height:1.15;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--cyan);
+  }
+  .hero p{
+    color:var(--slate);
+    font-size:1.08rem;
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .btnrow{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    padding:14px 26px;
+    border-radius:4px;
+    font-weight:500;
+    font-size:0.96rem;
+    display:inline-block;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--deep); color:#fff;
+  }
+  .btn-primary:hover{background:var(--cyan); color:var(--deep);}
+  .btn-ghost{
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--base);}
+
+  /* signature: nameplate card */
+  .nameplate{
+    background:var(--deep);
+    color:#EAF6F5;
+    border-radius:10px;
+    padding:28px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(16,49,56,0.5);
+  }
+  .nameplate::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px dashed rgba(234,246,245,0.25);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .nameplate .row{
+    display:flex; justify-content:space-between;
+    padding:10px 4px;
+    border-bottom:1px solid rgba(234,246,245,0.14);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+  }
+  .nameplate .row:last-child{border-bottom:none;}
+  .nameplate .row span:first-child{color:rgba(234,246,245,0.55);}
+  .nameplate .headrow{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom:14px;
+  }
+  .nameplate .headrow .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem; letter-spacing:0.08em;
+    color:rgba(234,246,245,0.55);
+  }
+  .nameplate .headrow .status{
+    display:flex; align-items:center; gap:6px;
+    font-size:0.75rem;
+    color:#8FE9C8;
+  }
+  .nameplate .headrow .status .dot{
+    width:6px; height:6px; border-radius:50%; background:#3EDC9E;
+  }
+  .nameplate h3{
+    font-size:1.3rem; font-weight:600; margin:6px 0 18px;
+  }
+
+  /* ===== PROCESS STRIP ===== */
+  .process{
+    padding:64px 0;
+    border-bottom:1px solid var(--steel);
+  }
+  .process .head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:40px; gap:20px; flex-wrap:wrap;
+  }
+  .process h2{font-size:1.7rem; font-weight:600;}
+  .process .sub{color:var(--slate); max-width:40ch;}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--steel);
+    border:1px solid var(--steel);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .step{
+    background:var(--card);
+    padding:26px 22px;
+  }
+  .step .num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--cyan);
+    font-size:0.8rem;
+    margin-bottom:14px;
+  }
+  .step h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.05rem;
+    margin-bottom:8px;
+  }
+  .step p{color:var(--slate); font-size:0.9rem;}
+
+  @media (max-width:820px){
+    .steps{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr;}
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products{padding:80px 0; border-bottom:1px solid var(--steel);}
+  .products .head{margin-bottom:44px;}
+  .products h2{font-size:1.7rem; font-weight:600; margin-bottom:10px;}
+  .products .sub{color:var(--slate); max-width:50ch;}
+
+  .pgrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){ .pgrid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .pgrid{grid-template-columns:1fr;} }
+
+  .pcard{
+    background:var(--card);
+    border:1px solid var(--steel);
+    border-radius:8px;
+    overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .pcard:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px -24px rgba(16,34,38,0.25);
+  }
+  .pcard .swatch{
+    height:120px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2rem;
+    color:rgba(16,49,56,0.18);
+    border-bottom:1px solid var(--steel);
+  }
+  .pcard .body{padding:20px 22px 24px;}
+  .pcard .cat{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--cyan);
+    margin-bottom:8px;
+    display:block;
+  }
+  .pcard h4{font-size:1.08rem; margin-bottom:8px;}
+  .pcard p{color:var(--slate); font-size:0.88rem;}
+
+  /* ===== TRUST ===== */
+  .trust{padding:80px 0; border-bottom:1px solid var(--steel);}
+  .trust .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .trust h2{font-size:1.7rem; font-weight:600; margin-bottom:18px;}
+  .trust > .wrap > div:first-child p{color:var(--slate); max-width:40ch;}
+
+  .trustgrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .tcard{
+    padding:24px;
+    border:1px solid var(--steel);
+    border-radius:8px;
+    background:var(--card);
+  }
+  .tcard .stat{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2rem;
+    font-weight:600;
+    color:var(--deep);
+  }
+  .tcard .stat span{color:var(--cyan);}
+  .tcard .label{
+    color:var(--slate);
+    font-size:0.88rem;
+    margin-top:6px;
+  }
+
+  @media (max-width:820px){
+    .trust .wrap{grid-template-columns:1fr;}
+  }
+
+  /* ===== ABOUT ===== */
+  .about{padding:80px 0; border-bottom:1px solid var(--steel);}
+  .about .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about h2{font-size:1.7rem; font-weight:600; margin-bottom:18px;}
+  .about p{color:var(--slate); margin-bottom:16px;}
+  .about .facts{
+    margin-top:28px;
+    border-top:1px solid var(--steel);
+    padding-top:20px;
+  }
+  .about .facts .row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    padding:10px 0;
+    border-bottom:1px solid var(--steel);
+  }
+  .about .facts .row span:first-child{color:var(--slate);}
+  .about .panel{
+    background:var(--deep);
+    border-radius:10px;
+    padding:36px;
+    color:#EAF6F5;
+    min-height:280px;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+  }
+  .about .panel .quote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.3rem;
+    line-height:1.5;
+  }
+  .about .panel .who{
+    margin-top:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:rgba(234,246,245,0.6);
+  }
+
+  @media (max-width:820px){
+    .about .wrap{grid-template-columns:1fr;}
+  }
+
+  /* ===== CONTACT / CTA ===== */
+  .cta{
+    padding:88px 0;
+    text-align:center;
+  }
+  .cta h2{
+    font-size:clamp(1.7rem,3vw,2.3rem);
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  .cta p{color:var(--slate); max-width:44ch; margin:0 auto 34px;}
+  .cta .btnrow{justify-content:center;}
+
+  .contactinfo{
+    max-width:480px;
+    margin:44px auto 0;
+    text-align:left;
+    border-top:1px solid var(--steel);
+    padding-top:20px;
+  }
+  .contactinfo .crow{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    padding:9px 0;
+    border-bottom:1px solid var(--steel);
+  }
+  .contactinfo .crow:last-child{border-bottom:none;}
+  .contactinfo .crow span:first-child{color:var(--slate);}
+
+  footer{
+    border-top:1px solid var(--steel);
+    padding:40px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  footer .fcol{font-size:0.85rem; color:var(--slate);}
+  footer .flinks{display:flex; gap:24px; font-size:0.85rem; color:var(--slate);}
+  footer .flinks a:hover{color:var(--ink);}
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <div class="mark">YX</div>
+      耘翔科技有限公司
+    </div>
+    <div class="navlinks">
+      <a href="#products">產品</a>
+      <a href="#process">服務流程</a>
+      <a href="#trust">為什麼選擇我們</a>
+      <a href="#about">關於我們</a>
+    </div>
+    <a href="#contact" class="navcta">聯絡我們</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>家電選配・到府配送・安裝服務</div>
+      <h1>家電，<em>用心</em>送到家。</h1>
+      <p>耘翔科技專注家電銷售與到府配送安裝，從下單、出貨到售後，每一件商品都有專人跟進，讓您安心收貨、放心使用。</p>
+      <div class="btnrow">
+        <a href="#contact" class="btn btn-primary">洽詢報價</a>
+        <a href="#products" class="btn btn-ghost">看看我們的產品</a>
+      </div>
+    </div>
+    <div class="nameplate reveal">
+      <div class="headrow">
+        <div>
+          <div class="label">SHIPMENT / 出貨狀態</div>
+          <h3>交易成功</h3>
+        </div>
+        <div class="status"><span class="dot"></span>已送達</div>
+      </div>
+      <div class="row"><span>品名</span><span>智慧顯示器 / 環境電器</span></div>
+      <div class="row"><span>配送方式</span><span>到府配送・免手續費</span></div>
+      <div class="row"><span>安裝服務</span><span>可預約現場安裝</span></div>
+      <div class="row"><span>服務據點</span><span>台灣本島</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>簡單四步，家電到家</h2>
+        <p class="sub">從下單確認到售後追蹤，每個階段都有專人把關。</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num mono">01 / 訂購</div>
+        <h4>確認需求與報價</h4>
+        <p>依您的空間與需求，協助挑選合適機型並提供報價單。</p>
+      </div>
+      <div class="step reveal">
+        <div class="num mono">02 / 備貨</div>
+        <h4>安排出貨排程</h4>
+        <p>確認庫存與到貨時間，主動聯繫確認收件時段。</p>
+      </div>
+      <div class="step reveal">
+        <div class="num mono">03 / 配送</div>
+        <h4>到府準時送達</h4>
+        <p>送達前主動電聯，準時到府，並確認收件狀況無誤。</p>
+      </div>
+      <div class="step reveal">
+        <div class="num mono">04 / 安裝</div>
+        <h4>安裝與售後</h4>
+        <p>視商品提供現場安裝服務，安裝後仍可隨時聯繫售後。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2>產品項目</h2>
+      <p class="sub">目前主力經營以下家電品項，實際型號與規格歡迎來電洽詢。</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal">
+        <div class="swatch">
+          <svg viewBox="0 0 120 90" width="88" height="66" fill="none">
+            <rect x="8" y="8" width="104" height="62" rx="4" stroke="#103138" stroke-width="3" opacity="0.35"/>
+            <rect x="16" y="16" width="88" height="46" rx="2" fill="#103138" opacity="0.10"/>
+            <line x1="60" y1="70" x2="60" y2="82" stroke="#103138" stroke-width="3" opacity="0.35"/>
+            <line x1="40" y1="82" x2="80" y2="82" stroke="#103138" stroke-width="3" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="cat">CATEGORY / 影音顯示</span>
+          <h4>智慧電視</h4>
+          <p>各尺寸智慧顯示器，提供到府配送與壁掛安裝規劃。</p>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <div class="swatch">
+          <svg viewBox="0 0 120 90" width="66" height="80" fill="none">
+            <rect x="34" y="6" width="52" height="78" rx="10" stroke="#103138" stroke-width="3" opacity="0.35"/>
+            <circle cx="60" cy="26" r="7" fill="#103138" opacity="0.15"/>
+            <line x1="46" y1="46" x2="74" y2="46" stroke="#103138" stroke-width="2.5" opacity="0.3"/>
+            <line x1="46" y1="56" x2="74" y2="56" stroke="#103138" stroke-width="2.5" opacity="0.3"/>
+            <path d="M60 62 C54 70 54 76 60 80 C66 76 66 70 60 62 Z" fill="#0EA5A0" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="cat">CATEGORY / 空氣調節</span>
+          <h4>除濕機</h4>
+          <p>居家除濕首選機型，適合台灣潮濕氣候長時間使用。</p>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <div class="swatch">
+          <svg viewBox="0 0 120 90" width="60" height="80" fill="none">
+            <rect x="38" y="10" width="44" height="66" rx="8" stroke="#103138" stroke-width="3" opacity="0.35"/>
+            <rect x="38" y="76" width="44" height="8" rx="2" fill="#103138" opacity="0.2"/>
+            <path d="M46 30 C50 24 58 24 60 30 C62 24 70 24 74 30" stroke="#0EA5A0" stroke-width="2.5" opacity="0.7"/>
+            <path d="M46 42 C50 36 58 36 60 42 C62 36 70 36 74 42" stroke="#0EA5A0" stroke-width="2.5" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="cat">CATEGORY / 空氣調節</span>
+          <h4>空氣清淨機</h4>
+          <p>多款坪數對應機型，兼顧靜音與淨化效率。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div>
+      <h2>為什麼選擇耘翔</h2>
+      <p>每一筆出貨都有紀錄可循，配送前主動聯繫，讓您掌握每個環節。</p>
+    </div>
+    <div class="trustgrid">
+      <div class="tcard reveal">
+        <div class="stat">100<span>%</span></div>
+        <div class="label">出貨紀錄透明可查</div>
+      </div>
+      <div class="tcard reveal">
+        <div class="stat">0<span>元</span></div>
+        <div class="label">配送手續費</div>
+      </div>
+      <div class="tcard reveal">
+        <div class="stat">全<span>島</span></div>
+        <div class="label">台灣本島皆可配送</div>
+      </div>
+      <div class="tcard reveal">
+        <div class="stat">1<span>對</span>1</div>
+        <div class="label">送前電聯確認</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>關於耘翔科技</h2>
+      <p>耘翔科技有限公司深耕家電銷售與配送服務，希望讓每一次購買家電的過程都省心、安心。</p>
+      <p>我們相信好的服務不只在成交當下，更在送達的那一刻——準時、細心，並把每一筆紀錄都做好。</p>
+      <div class="facts">
+        <div class="row"><span>公司名稱</span><span>耘翔科技有限公司</span></div>
+        <div class="row"><span>公司地址</span><span>台北市大安區羅斯福路三段29號6樓</span></div>
+        <div class="row"><span>統一編號</span><span>82976112</span></div>
+        <div class="row"><span>服務項目</span><span>家電銷售・到府配送・安裝服務</span></div>
+        <div class="row"><span>服務範圍</span><span>台灣本島</span></div>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="quote">「準時到府、送前電聯，是我們對每一筆訂單的基本承諾。」</div>
+      <div class="who">— 耘翔科技 客戶服務團隊</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>準備好升級家中電器了嗎？</h2>
+    <p>留下您的聯絡方式，我們將盡快與您確認機型與配送時間。</p>
+    <div class="btnrow">
+      <a href="tel:0925735752" class="btn btn-primary">來電洽詢</a>
+      <a href="mailto:andysu@yunxiang.com.tw" class="btn btn-ghost">寄送 Email</a>
+    </div>
+    <div class="contactinfo">
+      <div class="crow"><span>聯絡人</span><span>蘇偉智</span></div>
+      <div class="crow"><span>電話</span><span>0925-735752</span></div>
+      <div class="crow"><span>Email</span><span>andysu@yunxiang.com.tw</span></div>
+      <div class="crow"><span>公司地址</span><span>台北市大安區羅斯福路三段29號6樓</span></div>
+      <div class="crow"><span>統一編號</span><span>82976112</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcol">© 2026 耘翔科技有限公司．統編 82976112．All rights reserved.</div>
+    <div class="flinks">
+      <a href="#products">產品</a>
+      <a href="#process">服務流程</a>
+      <a href="#about">關於我們</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
