@@ -6,205 +6,7 @@
 <title>熱銷商品｜耘翔科技有限公司</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#1C2226;
-    --base:#F5F6F4;
-    --slate:#6B7680;
-    --steel:#DDE2E1;
-    --cyan:#0EA5A0;
-    --deep:#103138;
-    --card:#FFFFFF;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--base);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:'Space Grotesk',sans-serif;
-    letter-spacing:-0.01em;
-  }
-  .mono{
-    font-family:'IBM Plex Mono',monospace;
-  }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{
-    max-width:1120px;
-    margin:0 auto;
-    padding:0 32px;
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--cyan);
-    outline-offset:3px;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  /* ===== NAV ===== */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(245,246,244,0.88);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--steel);
-  }
-  nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:20px 32px;
-    max-width:1120px; margin:0 auto;
-  }
-  .logo{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:600; font-size:1.15rem;
-  }
-  .logo .mark{
-    width:34px; height:34px;
-    border-radius:50%;
-    border:1.4px solid var(--deep);
-    position:relative;
-    flex-shrink:0;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:700;
-    font-size:0.7rem;
-    letter-spacing:-0.03em;
-    color:var(--deep);
-  }
-  .navlinks{
-    display:flex; gap:36px;
-    font-size:0.94rem;
-    color:var(--slate);
-  }
-  .navlinks a:hover{color:var(--ink);}
-  .navlinks a.active{color:var(--ink); font-weight:600;}
-  .navcta{
-    background:var(--deep);
-    color:#fff;
-    padding:10px 20px;
-    border-radius:4px;
-    font-size:0.9rem;
-    font-weight:500;
-    white-space:nowrap;
-  }
-  .navcta:hover{background:var(--cyan); color:var(--deep);}
-
-  @media (max-width:820px){
-    .navlinks{display:none;}
-  }
-
-  /* ===== PAGE HEADER ===== */
-  .pagehead{
-    padding:56px 0 24px;
-    border-bottom:1px solid var(--steel);
-  }
-  .pagehead .crumb{
-    font-size:0.85rem;
-    color:var(--slate);
-    margin-bottom:14px;
-  }
-  .pagehead .crumb a{text-decoration:underline;}
-  .pagehead .crumb a:hover{color:var(--ink);}
-  .pagehead h1{font-size:2rem; font-weight:600;}
-
-  /* ===== CATALOG (real LG products) ===== */
-  .catalog{padding:56px 0 80px;}
-  .catalog .head{margin-bottom:16px;}
-  .catalog h2{font-size:1.7rem; font-weight:600; margin-bottom:10px;}
-  .catalog .sub{color:var(--slate); max-width:70ch; font-size:0.9rem; line-height:1.6;}
-  .catalog .sub a{color:var(--cyan); text-decoration:underline;}
-
-  .catgroup{margin-top:44px;}
-  .catgroup h3{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:1.15rem;
-    font-weight:600;
-    margin-bottom:18px;
-    padding-bottom:10px;
-    border-bottom:2px solid var(--ink);
-    display:inline-block;
-  }
-
-  .cgrid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
-    gap:20px;
-  }
-
-  .ccard{
-    background:var(--card);
-    border:1px solid var(--steel);
-    border-radius:8px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-  }
-  .ccard img{
-    width:100%;
-    display:block;
-    border-bottom:1px solid var(--steel);
-  }
-  .ccard .cbody{
-    padding:16px 18px 20px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-  }
-  .ccard .cmodel{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.72rem;
-    color:var(--slate);
-    letter-spacing:0.03em;
-  }
-  .ccard h4{
-    font-size:0.95rem;
-    font-weight:600;
-    line-height:1.4;
-    margin:2px 0 4px;
-  }
-  .ccard .cprice{
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:600;
-    font-size:1.05rem;
-    color:var(--cyan);
-  }
-  .ccard a{
-    margin-top:8px;
-    font-size:0.82rem;
-    color:var(--deep);
-    text-decoration:underline;
-  }
-  .ccard a:hover{color:var(--cyan);}
-
-  /* ===== FOOTER ===== */
-  footer{
-    border-top:1px solid var(--steel);
-    padding:40px 0;
-  }
-  footer .wrap{
-    display:flex; justify-content:space-between; align-items:center;
-    flex-wrap:wrap; gap:16px;
-  }
-  footer .fcol{font-size:0.85rem; color:var(--slate);}
-  footer .flinks{display:flex; gap:24px; font-size:0.85rem; color:var(--slate);}
-  footer .flinks a:hover{color:var(--ink);}
-
-  /* reveal on scroll */
-  .reveal{
-    opacity:0;
-    transform:translateY(16px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .reveal.in{opacity:1; transform:translateY(0);}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -243,39 +45,39 @@
       <h3>智慧顯示器</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/oled65g6pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 G6 零間隙藝廊系列">
+          <a href="products/oled65g6pta.html"><img src="images/products/oled65g6pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 G6 零間隙藝廊系列"></a>
           <div class="cbody">
             <span class="cmodel">OLED65G6PTA</span>
             <h4>65吋 OLED evo AI 4K 智慧顯示器｜G6 零間隙藝廊系列｜2026</h4>
             <span class="cprice">NT$114,900</span>
-            <a href="https://www.lg.com/tw/tv-soundbars/oled-evo/oled65g6pta/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/oled65g6pta.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/oled65c6pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 C6 極緻系列">
+          <a href="products/oled65c6pta.html"><img src="images/products/oled65c6pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 C6 極緻系列"></a>
           <div class="cbody">
             <span class="cmodel">OLED65C6PTA</span>
             <h4>65吋 OLED evo AI 4K 智慧顯示器｜C6 極緻系列｜2026</h4>
             <span class="cprice">NT$84,900</span>
-            <a href="https://www.lg.com/tw/tv-soundbars/oled-evo/oled65c6pta/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/oled65c6pta.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/oled65c5pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 C5 極緻系列">
+          <a href="products/oled65c5pta.html"><img src="images/products/oled65c5pta.jpg" alt="65吋 LG OLED evo AI 4K 智慧顯示器 C5 極緻系列"></a>
           <div class="cbody">
             <span class="cmodel">OLED65C5PTA</span>
             <h4>65吋 OLED evo AI 4K 智慧顯示器｜C5 極緻系列｜2025（可壁掛）</h4>
             <span class="cprice">NT$62,900</span>
-            <a href="https://www.lg.com/tw/tv-soundbars/oled-evo/oled65c5pta/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/oled65c5pta.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/65ua751c0ta.jpg" alt="65吋 LG UHD AI 4K 智慧顯示器 75系列">
+          <a href="products/65ua751c0ta.html"><img src="images/products/65ua751c0ta.jpg" alt="65吋 LG UHD AI 4K 智慧顯示器 75系列"></a>
           <div class="cbody">
             <span class="cmodel">65UA7550PTA</span>
             <h4>65吋 UHD AI 4K 智慧顯示器｜75系列｜2025</h4>
             <span class="cprice">NT$28,000</span>
-            <a href="https://www.lg.com/tw/tv-soundbars/4k-uhd-tvs/65ua7550pta/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/65ua751c0ta.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
@@ -285,21 +87,21 @@
       <h3>Styler 蒸氣電子衣櫥</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/r723sb.jpg" alt="五件組 Styler 蒸氣電子衣櫥第二代 雪霧白">
+          <a href="products/r723sb.html"><img src="images/products/r723sb.jpg" alt="五件組 Styler 蒸氣電子衣櫥第二代 雪霧白"></a>
           <div class="cbody">
             <span class="cmodel">R723SB</span>
             <h4>五件組 Styler® Objet Collection 蒸氣電子衣櫥第二代｜雪霧白｜手持蒸氣掛燙機款</h4>
             <span class="cprice">NT$59,900</span>
-            <a href="https://www.lg.com/tw/washer-dryers/styler/r723sb/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/r723sb.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/r723mb.jpg" alt="五件組 Styler 蒸氣電子衣櫥第二代 奢華鏡面">
+          <a href="products/r723mb.html"><img src="images/products/r723mb.jpg" alt="五件組 Styler 蒸氣電子衣櫥第二代 奢華鏡面"></a>
           <div class="cbody">
             <span class="cmodel">R723MB</span>
             <h4>五件組 Styler® Objet Collection 蒸氣電子衣櫥第二代｜奢華鏡面｜手持蒸氣掛燙機款</h4>
             <span class="cprice">NT$62,900</span>
-            <a href="https://www.lg.com/tw/washer-dryers/styler/r723mb/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/r723mb.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
@@ -309,39 +111,39 @@
       <h3>冰箱</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/gn-bf330wv.jpg" alt="332公升 InstaView 敲敲看變頻雙門冰箱 雲朵白">
+          <a href="products/gn-bf330wv.html"><img src="images/products/gn-bf330wv.jpg" alt="332公升 InstaView 敲敲看變頻雙門冰箱 雲朵白"></a>
           <div class="cbody">
             <span class="cmodel">GN-BF330WV</span>
             <h4>332公升 InstaView™ 敲敲看變頻雙門冰箱｜雲朵白</h4>
             <span class="cprice">NT$34,900</span>
-            <a href="https://www.lg.com/tw/refrigerators/bottom-freezer/gn-bf330wv/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/gn-bf330wv.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/gn-hl567svn.jpg" alt="525公升智慧變頻雙門冰箱 星辰銀">
+          <a href="products/gn-hl567svn.html"><img src="images/products/gn-hl567svn.jpg" alt="525公升智慧變頻雙門冰箱 星辰銀"></a>
           <div class="cbody">
             <span class="cmodel">GN-HL567SVN</span>
             <h4>525公升智慧變頻雙門冰箱｜星辰銀</h4>
             <span class="cprice">NT$27,900</span>
-            <a href="https://www.lg.com/tw/refrigerators/top-freezer/gn-hl567svn/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/gn-hl567svn.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/gn-bf330be.jpg" alt="332公升智慧變頻雙門冰箱 雪霧白">
+          <a href="products/gn-bf330be.html"><img src="images/products/gn-bf330be.jpg" alt="332公升智慧變頻雙門冰箱 雪霧白"></a>
           <div class="cbody">
             <span class="cmodel">GN-BF330BE</span>
             <h4>332公升智慧變頻雙門冰箱｜雪霧白</h4>
             <span class="cprice">NT$24,900</span>
-            <a href="https://www.lg.com/tw/refrigerators/bottom-freezer/gn-bf330be/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/gn-bf330be.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/gr-aqc82bs.jpg" alt="782公升 InstaView 敲敲看門中門冰球四門冰箱 星夜黑">
+          <a href="products/gr-aqc82bs.html"><img src="images/products/gr-aqc82bs.jpg" alt="782公升 InstaView 敲敲看門中門冰球四門冰箱 星夜黑"></a>
           <div class="cbody">
             <span class="cmodel">GR-AQC82BS</span>
             <h4>782公升 InstaView™ 敲敲看門中門冰球四門冰箱｜星夜黑</h4>
             <span class="cprice">NT$89,000</span>
-            <a href="https://www.lg.com/tw/refrigerators/multi-door/gr-aqc82bs/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/gr-aqc82bs.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
@@ -351,39 +153,39 @@
       <h3>空氣清淨機</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/as651dby0.jpg" alt="PuriCare 360度空氣清淨機 寵物功能增加版二代">
+          <a href="products/as651dby0.html"><img src="images/products/as651dby0.jpg" alt="PuriCare 360度空氣清淨機 寵物功能增加版二代"></a>
           <div class="cbody">
             <span class="cmodel">AS651DBY0</span>
             <h4>PuriCare™ 360°空氣清淨機｜寵物功能增加版二代／建議適用19坪(單層)</h4>
             <span class="cprice">NT$21,400</span>
-            <a href="https://www.lg.com/tw/air-care/air-purifiers/as651dby0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/as651dby0.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/as201pwu0.jpg" alt="LG PuriCare AeroFurniture 新淨几 雪梨白">
+          <a href="products/as201pwu0.html"><img src="images/products/as201pwu0.jpg" alt="LG PuriCare AeroFurniture 新淨几 雪梨白"></a>
           <div class="cbody">
             <span class="cmodel">AS201PWU0</span>
             <h4>LG PuriCare™ AeroFurniture 新淨几（雪梨白）</h4>
             <span class="cprice">NT$11,900</span>
-            <a href="https://www.lg.com/tw/air-care/air-purifiers/as201pwu0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/as201pwu0.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/as251cbz0.jpg" alt="AeroCatTower 空氣清淨機 喵太座">
+          <a href="products/as251cbz0.html"><img src="images/products/as251cbz0.jpg" alt="AeroCatTower 空氣清淨機 喵太座"></a>
           <div class="cbody">
             <span class="cmodel">AS251CBZ0</span>
             <h4>AeroCatTower 空氣清淨機｜喵太座</h4>
             <span class="cprice">NT$18,900</span>
-            <a href="https://www.lg.com/tw/air-care/air-purifiers/as251cbz0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/as251cbz0.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/as201shu0.jpg" alt="PuriCare AeroSpeaker 空氣清淨機 小蘑菇">
+          <a href="products/as201shu0.html"><img src="images/products/as201shu0.jpg" alt="PuriCare AeroSpeaker 空氣清淨機 小蘑菇"></a>
           <div class="cbody">
             <span class="cmodel">AS201SHU0</span>
             <h4>PuriCare™ AeroSpeaker 空氣清淨機｜小蘑菇</h4>
             <span class="cprice">NT$14,900</span>
-            <a href="https://www.lg.com/tw/air-care/air-purifiers/as201shu0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/as201shu0.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
@@ -393,21 +195,21 @@
       <h3>除濕機</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/dd181mwe0.jpg" alt="PuriCare 雙變頻除濕機 18公升 時尚款">
+          <a href="products/dd181mwe0.html"><img src="images/products/dd181mwe0.jpg" alt="PuriCare 雙變頻除濕機 18公升 時尚款"></a>
           <div class="cbody">
             <span class="cmodel">DD181MWE0</span>
             <h4>PuriCare™ 雙變頻除濕機｜18公升(白)｜時尚款</h4>
             <span class="cprice">NT$19,900</span>
-            <a href="https://www.lg.com/tw/air-care/dehumidifiers/dd181mwe0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/dd181mwe0.html">查看商品詳情 →</a>
           </div>
         </div>
         <div class="ccard reveal">
-          <img src="images/products/dd121qwe0.jpg" alt="PuriCare 雙變頻除濕機 12公升 經典款">
+          <a href="products/dd121qwe0.html"><img src="images/products/dd121qwe0.jpg" alt="PuriCare 雙變頻除濕機 12公升 經典款"></a>
           <div class="cbody">
             <span class="cmodel">DD121QWE0</span>
             <h4>PuriCare™ 雙變頻除濕機｜12公升(白)｜經典款</h4>
             <span class="cprice">NT$13,900</span>
-            <a href="https://www.lg.com/tw/air-care/dehumidifiers/dd121qwe0/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/dd121qwe0.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
@@ -417,12 +219,12 @@
       <h3>洗衣機</h3>
       <div class="cgrid">
         <div class="ccard reveal">
-          <img src="images/products/ws-s1818pb.jpg" alt="WashTower AI 智控洗乾衣機第二代 夜光黑">
+          <a href="products/ws-s1818pb.html"><img src="images/products/ws-s1818pb.jpg" alt="WashTower AI 智控洗乾衣機第二代 夜光黑"></a>
           <div class="cbody">
             <span class="cmodel">WD-S1818PB</span>
             <h4>洗18公斤+乾18公斤 WashTower™ AI 智控洗乾衣機第二代｜熱泵除濕｜夜光黑</h4>
             <span class="cprice">NT$89,900</span>
-            <a href="https://www.lg.com/tw/washer-dryers/washtower/wd-s1818pb/" target="_blank" rel="noopener">查看完整規格（LG 官網）→</a>
+            <a href="products/ws-s1818pb.html">查看商品詳情 →</a>
           </div>
         </div>
       </div>
