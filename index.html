@@ -12,10 +12,10 @@
 
 <header>
   <nav>
-    <div class="logo">
+    <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
       <div class="mark">YX</div>
       耘翔科技有限公司
-    </div>
+    </a>
     <div class="navlinks">
       <a href="#products">產品</a>
       <a href="catalog.html">熱銷商品</a>
@@ -41,15 +41,33 @@
     <div class="nameplate reveal">
       <div class="headrow">
         <div>
-          <div class="label">SHIPMENT / 出貨狀態</div>
-          <h3>交易成功</h3>
+          <div class="label">HOT PICKS / 熱銷商品</div>
+          <h3>本月推薦</h3>
         </div>
-        <div class="status"><span class="dot"></span>已送達</div>
+        <div class="status"><span class="dot"></span>現貨供應</div>
       </div>
-      <div class="row"><span>品名</span><span>智慧顯示器 / 環境電器</span></div>
-      <div class="row"><span>配送方式</span><span>到府配送・免手續費</span></div>
-      <div class="row"><span>安裝服務</span><span>可預約現場安裝</span></div>
-      <div class="row"><span>服務據點</span><span>台灣本島</span></div>
+      <a class="hpitem" href="catalog.html">
+        <img src="images/products/oled65c5pta.jpg" alt="LG OLED evo AI 4K 智慧顯示器 C5">
+        <div class="hpinfo">
+          <span class="hpname">OLED65C5PTA｜65吋 OLED 顯示器</span>
+          <span class="hpprice">NT$62,900<em>現省 NT$32,000</em></span>
+        </div>
+      </a>
+      <a class="hpitem" href="catalog.html">
+        <img src="images/products/gr-aqc82bs.jpg" alt="LG InstaView 四門冰箱">
+        <div class="hpinfo">
+          <span class="hpname">GR-AQC82BS｜782公升四門冰箱</span>
+          <span class="hpprice">NT$89,000<em>現省 NT$30,000</em></span>
+        </div>
+      </a>
+      <a class="hpitem" href="catalog.html">
+        <img src="images/products/as251cbz0.jpg" alt="AeroCatTower 空氣清淨機">
+        <div class="hpinfo">
+          <span class="hpname">AS251CBZ0｜AeroCatTower 空氣清淨機</span>
+          <span class="hpprice">NT$18,900<em>現省 NT$5,000</em></span>
+        </div>
+      </a>
+      <a href="catalog.html" class="hpmore">查看全部熱銷商品 →</a>
     </div>
   </div>
 </section>
