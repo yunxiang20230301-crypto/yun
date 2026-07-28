@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洗衣機｜熱銷商品｜YX 3C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="../index.html" class="logo">
+      <div class="mark">YX</div>
+      YX 3C
+    </a>
+    <div class="navlinks">
+      <a href="../index.html#products">產品</a>
+      <a href="../catalog.html" class="active">熱銷商品</a>
+      <a href="../index.html#process">服務流程</a>
+      <a href="../index.html#trust">為什麼選擇我們</a>
+      <a href="../index.html#about">關於我們</a>
+    </div>
+    <a href="../index.html#contact" class="navcta">聯絡我們</a>
+  </nav>
+</header>
+
+<div class="pagehead">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">首頁</a> ／ <a href="../catalog.html">熱銷商品</a> ／ 洗衣機</div>
+    <h1>洗衣機</h1>
+  </div>
+</div>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="head">
+      <p class="sub">以下商品圖片與售價擷取自 LG 官網，實際規格、庫存與價格請以 <a href="https://www.lg.com/tw" target="_blank" rel="noopener">LG 台灣官網</a> 公告為準。點選各商品下方連結可查看完整規格。</p>
+    </div>
+
+    <div class="cgrid">
+<div class="ccard reveal">
+          <a href="../products/ws-s1818pb.html"><img src="../images/products/ws-s1818pb.jpg" alt="WashTower AI 智控洗乾衣機第二代 夜光黑"></a>
+          <div class="cbody">
+            <span class="cmodel">WD-S1818PB</span>
+            <h4>洗18公斤+乾18公斤 WashTower™ AI 智控洗乾衣機第二代｜熱泵除濕｜夜光黑</h4>
+            <span class="cprice">NT$89,900</span>
+            <a href="../products/ws-s1818pb.html">查看商品詳情 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcol">© 2026 YX 3C．All rights reserved.</div>
+    <div class="flinks">
+      <a href="../index.html#products">產品</a>
+      <a href="../index.html#process">服務流程</a>
+      <a href="../index.html#about">關於我們</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
